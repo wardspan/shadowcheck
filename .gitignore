@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+*.spec
+*.manifest
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# PyInstaller
+*.spec
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# AI tools
+.claude/
+.cursor/
+.codex/
+.aider/
+.aider.*
+.continue/
+.copilot/
+CLAUDE.md
+AGENTS.md
+.cursorrules
+.cursorignore
+.copilotignore
+.mcp.json
+
+# Environment
+.env
+.env.*

@@ -1,0 +1,59 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --name shadowcheck --clean shadowcheck.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadowcheck-macos
+          path: dist/shadowcheck
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --name shadowcheck --clean shadowcheck.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadowcheck-windows
+          path: dist/shadowcheck.exe
+
+  release:
+    needs: [build-macos, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: shadowcheck-macos
+          path: artifacts/macos
+      - uses: actions/download-artifact@v4
+        with:
+          name: shadowcheck-windows
+          path: artifacts/windows
+      - run: |
+          mv artifacts/macos/shadowcheck artifacts/shadowcheck-macos
+          mv artifacts/windows/shadowcheck.exe artifacts/shadowcheck-windows.exe
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/shadowcheck-macos
+            artifacts/shadowcheck-windows.exe
